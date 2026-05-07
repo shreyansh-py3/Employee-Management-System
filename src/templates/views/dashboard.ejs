@@ -1,0 +1,26 @@
+<%- include('partials/head', { title, bodyClass }) %>
+<%- include('partials/auth-nav') %>
+
+<main class="page-wrap">
+    <section class="hero-card">
+        <p class="eyebrow">ADMIN PANEL</p>
+        <h1>Team Dashboard</h1>
+        <p class="subtitle">Use this panel to manage all employee records quickly and safely.</p>
+    </section>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <h2>Total Employees</h2>
+            <p class="stat-value"><%= employeeCount %></p>
+        </article>
+        <article class="stat-card">
+            <h2>Quick Actions</h2>
+            <div class="quick-actions">
+                <a class="btn-secondary" href="/api/v1/employee/add-form">Add Employee</a>
+                <a class="btn-secondary" href="/api/v1/employee/view">View Directory</a>
+            </div>
+        </article>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

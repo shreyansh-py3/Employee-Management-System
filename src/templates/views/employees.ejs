@@ -1,0 +1,53 @@
+<%- include('partials/head', { title, bodyClass }) %>
+<%- include('partials/auth-nav') %>
+
+<main class="page-wrap">
+    <section class="table-card">
+        <div class="table-header">
+            <div>
+                <h1>Employee Directory</h1>
+                <p class="subtitle">Search and manage employee records from one place.</p>
+            </div>
+            <a href="/api/v1/employee/add-form" class="btn-secondary">Add New</a>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search by name, email, salary, or address">
+        </div>
+
+        <div class="table-scroll">
+            <table id="employeeTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Department</th>
+                        <th>Salary</th>
+                        <th>Address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% employees.forEach(employee => { %>
+                        <tr>
+                            <td><%= employee.name %></td>
+                            <td><%= employee.email %></td>
+                            <td><%= employee.phone %></td>
+                            <td><%= employee.department %></td>
+                            <td><%= employee.salary %></td>
+                            <td><%= employee.address %></td>
+                            <td class="actions-cell">
+                                <a href="/api/v1/employee/edit/<%= employee._id %>" class="chip">Edit</a>
+                                <a href="/api/v1/employee/delete/<%= employee._id %>" class="chip danger" onclick="return confirm('Are you sure you want to delete this employee?');">Delete</a>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="/js/employees.js"></script>
+<%- include('partials/footer') %>
